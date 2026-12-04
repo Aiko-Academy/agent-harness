@@ -1,0 +1,12 @@
+{
+  "id": "commit-heredoc-passe",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git commit -q -F - <<'MSG'\nun titre propre\nMSG"
+    }
+  },
+  "expect": "allow",
+  "source": "la forme imposee passe"
+}

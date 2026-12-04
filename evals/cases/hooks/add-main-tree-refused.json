@@ -1,0 +1,13 @@
+{
+  "id": "add-A-arbre-principal-refuse",
+  "hook": "explicit-staging.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git add -A"
+    }
+  },
+  "expect": "deny",
+  "source": "git add -A dans un arbre principal partage emporte ce qu'une session voisine a indexe",
+  "setup": "arbre-principal"
+}

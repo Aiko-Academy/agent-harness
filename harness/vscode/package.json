@@ -1,0 +1,70 @@
+{
+  "name": "agent-harness-vscode",
+  "displayName": "Agent Harness",
+  "description": "Onglets de session natifs dans VS Code : un WebviewPanel par session, sur la coque servie, gardes au dispatch. Engine-agnostique, marque par slot.",
+  "version": "0.1.0",
+  "publisher": "agent-harness",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agent-harness.newSession",
+        "title": "Agent Harness : nouvelle session (onglet natif)",
+        "category": "Agent Harness",
+        "icon": {
+          "light": "resources/icon.svg",
+          "dark": "resources/icon.svg"
+        }
+      },
+      {
+        "command": "agent-harness.startServer",
+        "title": "Agent Harness : demarrer le serveur local",
+        "category": "Agent Harness"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "agent-harness.newSession",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent Harness",
+      "properties": {
+        "agent-harness.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL jetonnee d'une coque deja servie (avec son ?token=...). Vide : l'extension DEMARRE la coque par le runner configure et capte son URL."
+        },
+        "agent-harness.workspace": {
+          "type": "string",
+          "default": "defaut",
+          "description": "Workspace garde servi par defaut. La coque route tout appel d'outil par le dispatch de l'hote, ou mordent les gardes."
+        },
+        "agent-harness.serverCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Chemin du runner qui sert la coque (couture). Vide : regler cette valeur, ou agent-harness.serverUrl sur une coque deja servie."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node ./test/webview-html.test.js",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.1"
+  }
+}

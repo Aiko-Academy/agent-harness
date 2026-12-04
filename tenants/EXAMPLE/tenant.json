@@ -1,0 +1,10 @@
+{
+  "nom": "EXEMPLE",
+  "perimetre": [
+    "~/clients/exemple/donnees",
+    "~/clients/exemple/depots"
+  ],
+  "secrets": ["EXEMPLE_API_KEY", "EXEMPLE_BASE_URL"],
+  "routage": "overlay-client/exemple/routage.json",
+  "note": "Gabarit de tenant. Un deploiement cree un dossier par client sous le repertoire des tenants (HARNESS_TENANTS_DIR), HORS de l'amont pristine. Le champ perimetre liste les chemins que l'agent de ce tenant peut ecrire ; le hook tenant-scope refuse tout le reste. Les secrets sont NOMMES, jamais ecrits, et vivent dans le .env du tenant (gitignore)."
+}

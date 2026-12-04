@@ -1,0 +1,62 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "\"$HOME/.claude/hooks/commit-format.py\"",
+            "timeout": 10,
+            "statusMessage": "Forme du message"
+          },
+          {
+            "type": "command",
+            "if": "Bash(gh *)",
+            "command": "\"$HOME/.claude/hooks/commit-format.py\"",
+            "timeout": 10,
+            "statusMessage": "Forme du corps de PR"
+          },
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "\"$HOME/.claude/hooks/explicit-staging.py\"",
+            "timeout": 10,
+            "statusMessage": "Indexation par chemin"
+          },
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "\"$HOME/.claude/hooks/skill-load.py\"",
+            "timeout": 20,
+            "statusMessage": "Charge des competences"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/tenant-scope.py\"",
+            "timeout": 10,
+            "statusMessage": "Perimetre du tenant"
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/commit-format.py\"",
+            "timeout": 10,
+            "statusMessage": "Cadratin dans un ecrit"
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/named-deletion.py\"",
+            "timeout": 10,
+            "statusMessage": "Suppression nommee"
+          }
+        ]
+      }
+    ]
+  }
+}

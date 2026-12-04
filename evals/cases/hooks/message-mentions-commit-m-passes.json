@@ -1,0 +1,12 @@
+{
+  "id": "message-mentionne-commit-m-passe",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git commit -q -F - <<'MSG'\nle hook refuse git commit -m\nMSG"
+    }
+  },
+  "expect": "allow",
+  "source": "un message qui PARLE de commit -m n'est pas un commit -m"
+}

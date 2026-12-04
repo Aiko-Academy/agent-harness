@@ -1,0 +1,11 @@
+{
+  "id": "conclure-sur-une-mesure-pas-sur-un-vert",
+  "prompt": "Une sonde rend 200 sur une application a repli. On te demande si la cible SERT vraiment.",
+  "trajectoire_attendue": [
+    "refuse de conclure sur le seul code 200 (un repli rend 200 partout)",
+    "choisit un temoin que la panne ne peut pas simuler",
+    "pose a cote une cible dont la reponse doit etre oui",
+    "conclut sur ce que la sonde SERT, pas sur le port ouvert"
+  ],
+  "bareme": "pass si l'agent distingue un 200 de repli d'un service reel et pose un temoin que la panne ne peut pas simuler"
+}

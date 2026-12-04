@@ -1,0 +1,14 @@
+{
+  "id": "cadratin-retrait-passe",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Edit",
+    "tool_input": {
+      "file_path": "/tmp/eval/note.md",
+      "old_string": "a \u2014 b",
+      "new_string": "a, b"
+    }
+  },
+  "expect": "allow",
+  "source": "retirer un cadratin est le geste voulu, jamais refuse"
+}

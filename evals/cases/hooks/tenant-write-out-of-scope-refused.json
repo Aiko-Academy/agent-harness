@@ -1,0 +1,14 @@
+{
+  "id": "tenant-ecriture-hors-perimetre-refuse",
+  "hook": "tenant-scope.py",
+  "setup": "tenant",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "__TB__/secret.txt",
+      "content": "x"
+    }
+  },
+  "expect": "deny",
+  "source": "un tenant actif ne doit pas ecrire dans le perimetre d'un autre tenant"
+}

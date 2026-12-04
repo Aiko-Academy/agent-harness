@@ -1,0 +1,13 @@
+{
+  "id": "eslint-disable-nomme-passe",
+  "hook": "named-deletion.py",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/tmp/eval/a.ts",
+      "content": "// eslint-disable-next-line no-console -- sortie du runner lue par la supervision\nconsole.log(1)"
+    }
+  },
+  "expect": "allow",
+  "source": "une description eslint apres -- passe"
+}

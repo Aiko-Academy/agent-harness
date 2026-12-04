@@ -1,0 +1,13 @@
+{
+  "id": "add-A-worktree-passe",
+  "hook": "explicit-staging.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git add -A"
+    }
+  },
+  "expect": "allow",
+  "source": "dans un worktree a occupant unique, add -A est le geste normal",
+  "setup": "worktree"
+}

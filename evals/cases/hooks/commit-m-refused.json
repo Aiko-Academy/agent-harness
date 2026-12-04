@@ -1,0 +1,12 @@
+{
+  "id": "commit-m-refuse",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git commit -m \"titre\""
+    }
+  },
+  "expect": "deny",
+  "source": "git commit -m ampute un message qui cite une reference entre accents graves"
+}

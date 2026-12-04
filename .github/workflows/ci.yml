@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  leak-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aucune trace du parc dans le produit
+        # Les termes du parc ne sont jamais dans le depot : un secret du depot les porte, une entree par
+        # ligne (format en tete de leak-guard.py). Sans secret, seuls les motifs generiques tournent.
+        env:
+          LEAK_TERMS: ${{ secrets.LEAK_GUARD_TERMS }}
+        run: |
+          if [ -n "$LEAK_TERMS" ]; then
+            printf '%s\n' "$LEAK_TERMS" > "$RUNNER_TEMP/leak-terms.txt"
+            export HARNESS_LEAK_TERMS="$RUNNER_TEMP/leak-terms.txt" HARNESS_LEAK_TERMS_REQUIRED=1
+          fi
+          python3 scripts/ci/leak-guard.py
+
+  provenance-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aucun paquet d'amont ni nom de moteur dans l'offre nominale
+        run: python3 scripts/ci/provenance-guard.py
+
+  self-test-pose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pose en constat, chaque hook eprouve par deux temoins
+        run: ./scripts/install-harness.sh
+
+  reprise-poste:
+    # Une garde que rien ne lance est une intention, pas une porte. Ces deux-la ferment le geste du
+    # 2026-10-10 : une pose du produit lancee sur un poste d'instance debranchait ses 11 gardes.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: La pose est idempotente et n'eteint pas les gardes d'un autre harnais
+        run: bash tests/idempotent-install.sh
+      - name: Le branchement des hooks fusionne, il ne remplace pas
+        run: bash tests/hook-wiring-keeps-the-neighbour.sh
+      - name: Reprendre un poste deja garde refuse, sans rien casser
+        run: bash tests/resume-workstation-other-harness.sh
+
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fiabilite au pire cas (pass^k) et non-regression
+        run: python3 evals/run.py --k 5
+
+  sandbox-isolation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Le bac a sable isole vraiment (degrade si docker absent)
+        run: ./sandbox/isolation-witness.sh
+
+  cliquet-competences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Les descriptions de competences ne grossissent pas
+        run: ./scripts/measure-skills.sh --verifier

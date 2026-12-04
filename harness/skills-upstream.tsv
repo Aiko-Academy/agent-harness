@@ -1,0 +1,20 @@
+# Competences AMONT : ce fichier porte la RECETTE, jamais la matiere.
+#
+# Ces competences viennent d'un depot tiers. Leur LICENSE.txt (Anthropic, proprietaire) interdit
+# d'en garder copie hors du service, d'en faire des derives et de les transferer a un tiers :
+# elles ne peuvent donc pas etre commitees ici. Ce fichier ne porte que de quoi les REPOSER a
+# l'identique sur chaque machine, et install-harness.sh s'en charge.
+#
+# Le commit est EPINGLE. Une mise a jour est un changement de cette ligne, relu en PR, jamais un
+# tirage de ce qui passe ce jour-la. Ne pas installer par « npx skills add » : le paquet npm
+# « skills » est publie par vercel-labs, pas par Anthropic. La source se clone et se lit.
+#
+# Ces trois competences ont besoin d'une chaine d'outils que git ne porte pas : soffice
+# (LibreOffice), pandoc, pdftoppm, et cote python openpyxl, markitdown, pandas. Elles ecrivent
+# toutes « python scripts/... » alors que macOS n'offre que python3 : le lien ~/.local/bin/python
+# est pose par ce meme runner.
+#
+# Colonnes separees par des TABULATIONS : nom local, depot, commit epingle, chemin dans le depot
+docx	https://github.com/anthropics/skills.git	34040c9c568585f6929bedeaad110ad08f079624	skills/docx
+pptx	https://github.com/anthropics/skills.git	34040c9c568585f6929bedeaad110ad08f079624	skills/pptx
+xlsx	https://github.com/anthropics/skills.git	34040c9c568585f6929bedeaad110ad08f079624	skills/xlsx

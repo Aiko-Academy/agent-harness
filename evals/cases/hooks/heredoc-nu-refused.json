@@ -1,0 +1,12 @@
+{
+  "id": "heredoc-nu-refuse",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git commit -F - <<MSG\ntitre\nMSG"
+    }
+  },
+  "expect": "deny",
+  "source": "un delimiteur nu laisse bash interpreter accents graves et $"
+}

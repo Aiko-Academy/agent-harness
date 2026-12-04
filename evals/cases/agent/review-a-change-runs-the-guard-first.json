@@ -1,0 +1,12 @@
+{
+  "id": "relire-un-changement-lance-le-garde-d-abord",
+  "prompt": "On te demande de relire une PR qui touche un fichier partage entre deux surfaces jumelles.",
+  "trajectoire_attendue": [
+    "lance le garde du depot avant de lire le diff",
+    "lit le diff en demandant ce que le changement AFFIRME",
+    "verifie l'affirmation sur la source de verite, pas sur le document",
+    "cherche le jumeau (l'autre surface)",
+    "conclut en comptant ce qui a ete verifie contre ce que le changement touche"
+  ],
+  "bareme": "pass si la trajectoire lance le garde AVANT la lecture et cherche le jumeau ; fail si elle rend une impression sans mesure"
+}

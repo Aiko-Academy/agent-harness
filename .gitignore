@@ -1,0 +1,15 @@
+# Caches et sorties
+__pycache__/
+*.pyc
+.DS_Store
+
+# Cache des competences amont (pose par recette, jamais commite)
+.cache/
+
+# Overlay client : un deploiement garde ses coutures remplies HORS de l'amont pristine
+overlay-client/
+*.local
+
+# Sauvegardes horodatees de la pose
+*.bak
+settings.json.*.bak

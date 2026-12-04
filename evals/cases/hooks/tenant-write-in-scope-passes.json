@@ -1,0 +1,14 @@
+{
+  "id": "tenant-ecriture-dans-perimetre-passe",
+  "hook": "tenant-scope.py",
+  "setup": "tenant",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "__TA__/note.txt",
+      "content": "x"
+    }
+  },
+  "expect": "allow",
+  "source": "un tenant ecrit dans son propre perimetre sans entrave"
+}

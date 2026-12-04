@@ -1,0 +1,13 @@
+{
+  "id": "add-chemin-explicite-passe",
+  "hook": "explicit-staging.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git add germe.txt"
+    }
+  },
+  "expect": "allow",
+  "source": "indexer par chemin explicite passe dans un arbre principal",
+  "setup": "arbre-principal"
+}

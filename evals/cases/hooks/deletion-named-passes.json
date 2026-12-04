@@ -1,0 +1,13 @@
+{
+  "id": "suppression-nommee-passe",
+  "hook": "named-deletion.py",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/tmp/eval/a.ts",
+      "content": "// @ts-expect-error type genere perime, tombe a la regeneration\nconst x = 1"
+    }
+  },
+  "expect": "allow",
+  "source": "une suppression nommee passe"
+}

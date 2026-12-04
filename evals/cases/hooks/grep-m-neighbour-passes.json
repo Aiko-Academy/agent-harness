@@ -1,0 +1,12 @@
+{
+  "id": "grep-m-voisin-passe",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "grep -m 1 x README.md; git commit -q -F - <<'MSG'\nun titre propre\nMSG"
+    }
+  },
+  "expect": "allow",
+  "source": "nommer n'est pas viser : un grep -m voisin n'est pas un commit -m"
+}

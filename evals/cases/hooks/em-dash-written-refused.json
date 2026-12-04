@@ -1,0 +1,13 @@
+{
+  "id": "cadratin-ecrit-refuse",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/tmp/eval/note.md",
+      "content": "a \u2014 b"
+    }
+  },
+  "expect": "deny",
+  "source": "un cadratin ecrit dans un fichier est une signature d'outil publiee"
+}

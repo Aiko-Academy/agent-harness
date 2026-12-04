@@ -1,0 +1,12 @@
+{
+  "id": "commit-qm-groupe-refuse",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git commit -qm \"titre\""
+    }
+  },
+  "expect": "deny",
+  "source": "un m dans un groupe d'options courtes est toujours le message"
+}

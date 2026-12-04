@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Agent Harness">
+  <rect width="64" height="64" rx="12" fill="#1f2933"/>
+  <path d="M20 44V20h5v9h14v-9h5v24h-5V34H25v10z" fill="#e4e7eb"/>
+</svg>

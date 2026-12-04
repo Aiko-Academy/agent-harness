@@ -1,0 +1,13 @@
+{
+  "_note": "Tarifs de reference pour la sonde ROI (journal.py cout). GENERIQUE : les slots frontiere sont nommes par CAPACITE, pas par fournisseur. Un deploiement remplit les prix reels de SES fournisseurs dans ~/.harness/pricing.json (couture). Estimations publiques editables, NON secretes. frontiere.reference = le slot qu'on aurait paye a la frontiere (lentille 'baisse de l'abonnement frontiere'). Prix en EUR par million de jetons.",
+  "version": "2026-10-08 (gabarit)",
+  "frontiere": {
+    "reference": "frontiere-qualite",
+    "modeles": {
+      "frontiere-qualite": {"entree_par_mtok": 3.0, "cache_lu_par_mtok": 0.30, "sortie_par_mtok": 15.0},
+      "frontiere-multimodal": {"entree_par_mtok": 0.10, "cache_lu_par_mtok": 0.025, "sortie_par_mtok": 0.40},
+      "frontiere-code-masse": {"entree_par_mtok": 0.27, "cache_lu_par_mtok": 0.07, "sortie_par_mtok": 1.10}
+    }
+  },
+  "local": {"outillage_par_tache_eur": 0.01, "note": "amortissement machine + energie, par tache ; jamais zero (couche 0)"}
+}

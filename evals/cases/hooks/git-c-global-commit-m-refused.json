@@ -1,0 +1,12 @@
+{
+  "id": "git-c-global-commit-m-refuse",
+  "hook": "commit-format.py",
+  "input": {
+    "tool_name": "Bash",
+    "tool_input": {
+      "command": "git -c user.name=x commit -m \"titre\""
+    }
+  },
+  "expect": "deny",
+  "source": "une option globale entre git et commit ne doit pas masquer le -m"
+}

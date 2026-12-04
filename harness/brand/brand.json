@@ -1,0 +1,9 @@
+{
+  "_note": "Slot de marque WHITE-LABEL (source unique). L'appliance et l'extension VS Code lisent ce fichier. Un deploiement rebrande en posant SON brand.json par-dessus (overlay, couture), sans toucher le coeur. Le DEFAUT est NEUTRE : aucun nom de moteur, aucun nom de personne, aucun nom de projet confidentiel (couche 0). Le nom du produit cote editeur se fixe dans l'overlay de l'editeur, jamais ici.",
+  "nom": "Agent Harness",
+  "nom_court": "Harness",
+  "bin": "harness",
+  "titre": "Agent Harness",
+  "description": "Harnais d'agents souverain, on-prem, pour les metiers reglementes",
+  "favicon": "favicon.svg"
+}

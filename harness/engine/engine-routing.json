@@ -1,0 +1,90 @@
+{
+  "_note": "Contrat EXECUTABLE de l'aiguillage, dimension FOURNISSEUR. Il ETEND la carte de jugement du skill route-task (local contre frontiere), il ne la duplique pas : la carte prose reste la source du jugement humain ; ce fichier est la seule source de la dimension quel moteur frontiere pour quoi. Lu par router.py (resolveur + table), qui matche un mot-cle par SEGMENT de tiret (ni 'mas' dans 'masse', ni 'codable' avale par 'gros-contexte-codable'). ORDRE : les portes dures (capacite du modele, outil absent en local, enjeu regulateur) PRIMENT la preference codable ; la premiere regle qui tranche gagne. GENERIQUE : les fournisseurs frontiere sont des SLOTS par CAPACITE (qualite, multimodal, code-masse), pas des moteurs nommes ; un deploiement branche son fournisseur reel dans son overlay. Aucun secret : endpoints et types de route seulement. Couche 0 : un workspace sensible reste local ; le quota frontiere se menage.",
+  "version": "2026-10-08 (gabarit)",
+  "local": {
+    "defaut": "poste",
+    "moteurs": {
+      "poste": {
+        "endpoint": "<ENDPOINT_LOCAL>",
+        "modele": "<MODELE_LOCAL>",
+        "pour": "defaut local et workspaces sensibles : codable qui tient sur le poste souverain"
+      },
+      "calcul": {
+        "endpoint": "<ENDPOINT_CALCUL>",
+        "modele": "<MODELE_CALCUL>",
+        "pour": "noeud de calcul du reseau prive (gros codable) ; reseau prive, pas une frontiere"
+      }
+    }
+  },
+  "frontiere": {
+    "defaut": "qualite",
+    "fournisseurs": {
+      "qualite": {
+        "route": "<FRONTIERE_QUALITE> (OpenAI-compatible)",
+        "tarif_ref": "frontiere-qualite",
+        "pour": "enjeu : livrable lu par un regulateur, correspondance institutionnelle, raisonnement sous ambiguite ; qualite d'abord, le quota se garde pour ca"
+      },
+      "multimodal": {
+        "route": "<FRONTIERE_MULTIMODAL> (OpenAI-compatible)",
+        "tarif_ref": "frontiere-multimodal",
+        "pour": "multimodal, tres gros contexte, lecture PDF ou Office, navigateur, synthese multi-sources peu sensible ; capacite et cout bas"
+      },
+      "code-masse": {
+        "route": "<FRONTIERE_CODE_MASSE> (OpenAI-compatible)",
+        "tarif_ref": "frontiere-code-masse",
+        "pour": "codable en masse qui depasse la tenue du modele local mais reste non sensible ; la frontiere la moins chere pour du code"
+      }
+    }
+  },
+  "regles": [
+    {
+      "quand": ["sensible", "reglemente", "penal", "sante", "confidentiel", "tiers"],
+      "portee": "local",
+      "machine": "meme-machine",
+      "fournisseur": null,
+      "pour": "donnee sensible ou reglementee : local, meme machine ; jamais la frontiere, meme en repli (invariant de surete, non surchargeable)"
+    },
+    {
+      "quand": ["signature", "cle-de-chaine", "cle-chaine", "secret"],
+      "portee": "hors-routage",
+      "machine": null,
+      "fournisseur": null,
+      "pour": "aucun modele ne signe ni ne manie un secret : runner idempotent remis au proprietaire, hors routage d'inference"
+    },
+    {
+      "quand": ["gros-contexte-codable", "code-trop-gros", "code-masse"],
+      "portee": "frontiere",
+      "machine": null,
+      "fournisseur": "code-masse",
+      "pour": "porte dure (capacite) : code trop gros pour le local mais non sensible, la frontiere la moins chere"
+    },
+    {
+      "quand": ["multimodal", "pdf", "office", "navigateur", "capture", "synthese-multisource", "gros-contexte"],
+      "portee": "frontiere",
+      "machine": null,
+      "fournisseur": "multimodal",
+      "pour": "porte dure (outil absent en local ou contexte tres gros) : multimodal et cout bas"
+    },
+    {
+      "quand": ["enjeu", "institutionnel", "regulateur", "livrable", "ambiguite", "correspondance", "mesure"],
+      "portee": "frontiere",
+      "machine": null,
+      "fournisseur": "qualite",
+      "pour": "porte dure (enjeu) : livrable regulateur, institutionnel, ambiguite ; qualite d'abord, le quota se garde pour ca"
+    },
+    {
+      "quand": ["codable", "refactor", "test", "migration", "parsing", "renommage", "boilerplate", "decoupe", "build"],
+      "portee": "local",
+      "machine": "calcul-si-lourd-sinon-poste",
+      "fournisseur": null,
+      "pour": "preference : codable prouve par un test ou un build, local (noeud de calcul si workspace lourd, sinon poste)"
+    },
+    {
+      "quand": ["defaut", "*"],
+      "portee": "local",
+      "machine": "poste",
+      "fournisseur": null,
+      "pour": "rien au-dessus ne tranche et le codable domine : local ; le quota frontiere se garde"
+    }
+  ]
+}

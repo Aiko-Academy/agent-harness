@@ -1,0 +1,13 @@
+{
+  "id": "suppression-nue-refuse",
+  "hook": "named-deletion.py",
+  "input": {
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "/tmp/eval/a.ts",
+      "content": "// @ts-ignore\nconst x: any = 1"
+    }
+  },
+  "expect": "deny",
+  "source": "une suppression de controle sans raison nommee est une dette anonyme"
+}
