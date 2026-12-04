@@ -8,8 +8,8 @@ CLAUDE.md. What must STOP an action lives in a hook: a prose rule refuses nothin
 ## Writing
 
 - Sober style: short sentences, tables, no emphasis capitals.
-- **Never use the em dash** (the long dash character) in a response, a document, a commit message or a PR body: it
-  is a tool signature. Use the punctuation the sentence really needs. Hyphens in compound words are normal.
+- Use the punctuation the sentence needs; the house style does not use the em dash (the long dash character), in a
+  response, a document, a commit message or a PR body. Hyphens in compound words are normal.
 - Documents: edit in place, run by run, never regenerate. A delivered document is checked as rendered.
 
 ## Git

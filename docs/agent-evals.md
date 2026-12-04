@@ -12,7 +12,7 @@ PIRE cas est borne. Ce document dit comment on le mesure, et le runner qui le fa
    seulement le resultat. C'est ce qui distingue un agent fiable d'un agent chanceux.
 
 2. **pass^k, pas la moyenne.** On joue chaque cas k fois et il ne PASSE que si les k executions
-   concordent. Un garde deterministe rend pass^k = 1 (il prouve son determinisme). Un agent
+   reussissent toutes (pass^k, Yao et al., tau-bench, 2024, arXiv:2406.12045). Un garde deterministe rend pass^k = 1 (il prouve son determinisme). Un agent
    stochastique rend la fraction de series de k ou il n'a jamais echoue : c'est le pire cas sur k
    tentatives, la seule mesure qui compte pour un metier reglemente. Un score moyen de 95 % cache une
    defaillance sur vingt ; pass^k la montre.

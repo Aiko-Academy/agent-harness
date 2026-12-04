@@ -6,7 +6,9 @@ description: "Upgrade an upgradeable contract (UUPS, proxy) without orphaning it
 # Upgrade without orphaning
 
 Pattern to evolve a proxy contract (UUPS or equivalent) without losing what it holds or corrupting its storage
-layout. The rule that makes the difference: an IN PLACE upgrade preserves immutables; a REDEPLOYMENT orphans them.
+layout. The rule that makes the difference: an IN PLACE upgrade keeps the proxy address that other contracts hold,
+with its storage and roles; a REDEPLOYMENT orphans them. Immutables live in the implementation's bytecode, so they
+change with each new implementation unless it is built with the same values.
 
 ## When to use
 

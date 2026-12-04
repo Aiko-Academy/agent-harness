@@ -1,152 +1,153 @@
-# academy-agent-harness
+# agent-harness
 
-*Francais (cette page) | English : [README.en.md](README.en.md)*
+*English (this page) | Français : [README.fr.md](README.fr.md)*
 
-Un harnais d'agents **souverain**, on-prem, de qualite **fiabilite**, pour les metiers **reglementes**,
-livre en **forward engineering** : une version 0 qui tourne, qu'on pose chez un client puis qu'on
-customise aux coutures prevues, jamais en bricolant le coeur.
+A **sovereign**, on-prem **agent harness** built for **reliability**, aimed at **regulated** domains, and
+shipped through **forward-deployed engineering (FDE)**: a version 0 that runs, deployed into the client's
+own environment and then customized at planned extension points, never by hacking the core.
 
-Ce n'est pas un framework d'orchestration de plus. Le marche du harnais horizontal et generique se
-fait absorber par les laboratoires de modeles. Ce qui survit est vertical, on-prem, gouverne,
-multi-provider, et prouve sur du reglemente. C'est l'angle de ce produit.
+This is not one more orchestration framework. The horizontal, generic harness market is being absorbed by
+the foundation-model labs. What survives is vertical, on-prem, governed, multi-provider, and proven on
+regulated work. That is this product's angle.
 
-## Le probleme qu'il resout
+## The problem it solves
 
-Une institution reglementee (sante, droit, defense, finance) ne peut pas envoyer sa donnee dans un
-modele cloud. Elle veut pourtant des agents qui travaillent. Le harnais separe le travail en
-[quatre plans](docs/architecture/architecture-4-plans.md) pour que la donnee sensible reste sur un
-modele local souverain, pendant que le modele de frontiere ne traite que le non-sensible a fort enjeu.
+A regulated institution (health, law, defense, finance) cannot send its data to a cloud model. It still
+wants agents that do real work. The harness splits the work across
+[four planes](docs/architecture/architecture-4-plans.md) so sensitive data stays on a local sovereign
+model, while the frontier model only handles high-stakes, non-sensitive work.
 
-## Le moat
+## The moat
 
-Le catalogue de competences se copie. Ce qui ne se copie pas :
+The skill catalogue is copyable. What is not:
 
-- **La discipline de mesure.** On mesure le pire cas, pas la moyenne. Un vert ne prouve que son
-  perimetre ; un temoin que la panne ne peut pas simuler ; le contrat fait foi. Ces regles sont la
-  [couche 0](harness/CLAUDE.md).
-- **Les gardes qui refusent un geste.** Une regle en prose ne refuse rien ; un hook si. Le produit
-  porte des gardes mesures (dont une [garde anti-fuite](scripts/ci/leak-guard.py) qui refuse
-  qu'une trace confidentielle entre dans le code).
+- **Measurement discipline.** We measure the worst case, not the average. A green only proves its own
+  scope; a good test is one the failure mode cannot fake; the contract is the source of truth. These rules
+  are [layer 0](harness/CLAUDE.md).
+- **Guardrails that deny an action.** A rule in prose enforces nothing; a hook does. The product ships
+  measured, fail-closed guardrails (including a [leak guardrail](scripts/ci/leak-guard.py) that
+  blocks any confidential trace from entering the code).
 
-## Forward engineering
+## Forward-deployed delivery
 
-Le modele de livraison est auto-similaire. `academy-agent-harness` est l'AMONT : une v0 pristine qui
-tourne. Chaque deploiement client = cette v0 plus un overlay client mince, en aval, qui survit aux
-mises a jour de l'amont. Les ameliorations de la methode descendent a tous les clients ; la v0
-pristine sert aussi de temoin de derive (on diffe un deploiement contre elle pour voir ce qu'il a
-change).
+The delivery model is self-similar. This repository is the UPSTREAM: a pristine v0 that runs. Each
+client deployment = this v0 plus a thin, downstream client overlay that survives upstream updates. Method
+improvements flow down to every client; the pristine v0 is also the drift baseline (you diff a deployment
+against it to see what it changed).
 
-On ne customise qu'**aux coutures** : les emplacements marques `<...>` dans la couche 0 et les skills,
-listes dans [CLIENT-SEAMS.md](CLIENT-SEAMS.md). Jamais le coeur.
+You only customize **at the extension points**: the `<...>` placeholders in layer 0 and the skills, listed
+in [CLIENT-SEAMS.md](CLIENT-SEAMS.md) (client seams). Never the core.
 
-## Garanties pour un tiers reglemente
+## Design commitments for a regulated buyer
 
-Trois garanties font qu'on peut livrer ce harnais a une institution reglementee, chacune prouvee par
-un temoin, pas par une promesse :
+Three design commitments aim to make this harness deliverable to a regulated institution. Each says what checks
+it today.
 
-- **Fiabilite au pire cas.** On mesure pass^k, pas la moyenne : un cas ne passe que si k executions
-  concordent. Le jeu d'[evals](evals/) est bati sur de VRAIS echecs (chaque piege de la couche 0
-  devient un cas), note la trajectoire et non la seule sortie, et un cliquet refuse toute regression.
-  Voir [docs/agent-evals.md](docs/agent-evals.md).
-- **Execution isolee.** Le code et les commandes generes par l'agent tournent dans un
-  [bac a sable](sandbox/) durci (conteneur sans reseau, racine en lecture seule, non root, capacites
-  retirees), jamais sur l'hote. Competence `run-in-sandbox`, temoin d'isolation a l'appui.
-- **Multi-tenant.** 1 client = 1 tenant : un hook tient la frontiere a l'ecriture (un tenant ne
-  touche que son perimetre, fail closed si le perimetre est inconnu), et les secrets sont nommes par
-  tenant, jamais melanges. Voir [docs/multi-tenant.md](docs/multi-tenant.md).
+- **Worst-case reliability.** A case passes only if all k of its runs succeed: pass^k, the metric of Yao et al.
+  (τ-bench, 2024, arXiv:2406.12045), measures the worst case, not the average. The [eval suite](evals/) is built on
+  REAL failures (each layer-0 trap becomes a case), and a ratchet blocks any regression. Today `evals/run.py`
+  plays the guardrail cases k times; the agent-trajectory cases are checked for format only, and scoring a
+  trajectory needs an agent runtime. See [docs/agent-evals.md](docs/agent-evals.md).
+- **Isolated execution.** Agent-generated code and commands run in a hardened [sandbox](sandbox/) (no
+  network, read-only root filesystem, non-root, all capabilities dropped), never on the host. Skill
+  `run-in-sandbox`, with an isolation test.
+- **Multi-tenancy.** 1 client = 1 tenant: a hook enforces the write boundary (a tenant only touches its own
+  perimeter, fail-closed if the perimeter is unknown), and secrets are namespaced per tenant, never mixed.
+  See [docs/multi-tenant.md](docs/multi-tenant.md).
 
-## Engine-agnostique et forward-deploy
+## Engine-agnostic, forward-deploy ready
 
-Le moteur d'inference est une COMMODITE pluggable derriere un contrat unique : l'offre nominale pointe
-le moteur que le client autorise par son endpoint OpenAI-compatible (contrat neutre `ENGINE_*`), sans
-embarquer de moteur ni nommer un moteur dans son identite. L'invariant de surete tient quel que soit le
-moteur : les gardes fail-closed mordent au POINT DE DISPATCH d'outil, avant l'execution, independamment
-du modele. Changer de moteur ne contourne aucune garde.
+The inference engine is a pluggable commodity behind a single contract: the default offering points at the
+engine the client authorizes, through its OpenAI-compatible endpoint (neutral `ENGINE_*` contract), with no
+engine bundled and no engine named in the product's identity. The safety invariant holds for any engine:
+the fail-closed guardrails bite at the **tool-call dispatch point**, before execution, independently of the
+model. Swapping engines bypasses no guardrail.
 
-- **Couche moteur** ([harness/engine/](harness/engine/)) : l'adaptateur (contrat `ENGINE_*`), le
-  preflight fail-closed (politique de moteur local/frontiere, workspace sensible local-only, quota), le
-  shim de dispatch, l'aiguillage par capacite et la sonde ROI. Engine-agnostique et runtime-agnostique.
-- **Pose forward-deploy** ([docs/INSTALL-FORWARD-DEPLOY.md](docs/INSTALL-FORWARD-DEPLOY.md)) : procedure
-  idempotente, aucun secret versionne. Provenance inventoriee ([docs/SBOM-provenance.md](docs/SBOM-provenance.md)),
-  verifiee par une garde ([scripts/ci/provenance-guard.py](scripts/ci/provenance-guard.py)).
-- **Appliance locale** (option cle en main, [docs/appliance-local.md](docs/appliance-local.md)) : fige +
-  vendorise + renomme un moteur local sous l'identite neutre du produit (grep d'identite a zero).
-- **Onglets natifs VS Code** ([harness/vscode/](harness/vscode/)) : un `WebviewPanel` par session, `.vsix`
-  reproductible, engine-agnostique.
+- **Engine layer** ([harness/engine/](harness/engine/)): the adapter (`ENGINE_*` contract), the fail-closed
+  preflight (local/frontier engine policy, sensitive workspace pinned local-only, frontier-quota
+  enforcement), the dispatch shim, capability-based task routing, and cost telemetry (cost per successful
+  task). Engine-agnostic and runtime-agnostic.
+- **Forward-deploy install** ([docs/INSTALL-FORWARD-DEPLOY.md](docs/INSTALL-FORWARD-DEPLOY.md)): an idempotent
+  runbook, no secret in version control. Provenance is inventoried as an
+  [SBOM](docs/SBOM-provenance.md) and enforced by a guardrail
+  ([scripts/ci/provenance-guard.py](scripts/ci/provenance-guard.py)).
+- **Local appliance** (turnkey option, [docs/appliance-local.md](docs/appliance-local.md)): pins, vendors,
+  and renames a local engine under the product's neutral identity (identity grep returns zero).
+- **Native VS Code tabs** ([harness/vscode/](harness/vscode/)): one `WebviewPanel` per session, a
+  reproducible `.vsix`, engine-agnostic.
 
-## Structure
+## Layout
 
 ```
 harness/
-  CLAUDE.md          couche 0 : les regles de methode (le moat), avec coutures
-  skills/            les competences : methode (generiques) et patrons (squelettes a customiser)
-  hooks/             les gardes qui ARRETENT un geste (commit, indexation, fuite, perimetre tenant)
-  moteur/            l'adaptateur engine-agnostique : contrat ENGINE_*, preflight, dispatch, aiguillage, ROI
-  marque/            le slot de marque white-label (nom, bin, titre, favicon), defaut neutre
-  vscode/            l'extension d'onglets natifs (webview), .vsix reproductible
-  skills-upstream.tsv   recette des competences amont tierces (jamais leur matiere)
+  CLAUDE.md          layer 0: the method rules (the moat), with extension points
+  skills/            the skills: method (generic) and patterns (skeletons to customize)
+  hooks/             the guardrails that STOP an action (commit, indexing, leak, tenant perimeter)
+  engine/            the engine-agnostic adapter: ENGINE_* contract, preflight, dispatch, routing, telemetry
+  brand/             the white-label brand slot (name, bin, title, favicon), neutral default
+  vscode/            the native-tabs extension (webview), reproducible .vsix
+  skills-upstream.tsv   recipe for third-party upstream skills (never their material)
 docs/
-  architecture/      les trois piliers : 4 plans, routage par workspace, memoire portable
-  SBOM-provenance.md l'inventaire de ce qui est livre + provenance
-  INSTALL-FORWARD-DEPLOY.md  la pose idempotente chez un client
-  appliance-local.md l'offre cle en main (moteur fige, identite neutre)
-  agent-evals.md   la fiabilite au pire cas : trajectoire, pass^k, cliquet
-  multi-tenant.md    1 client = 1 tenant : isolation du perimetre
-evals/               le jeu de vrais echecs, le runner pass^k, la baseline (cliquet)
-sandbox/             l'execution isolee : conteneur durci, wrapper, temoin d'isolation
-tenants/             le modele multi-tenant : un dossier par client, hors de l'amont
-tests/               les temoins du forward-deploy (dispatch, politique, pose, appliance, vscode)
+  architecture/      the three pillars: 4 planes, per-workspace routing, portable memory
+  SBOM-provenance.md the inventory of what ships + provenance
+  INSTALL-FORWARD-DEPLOY.md  the idempotent deployment runbook
+  appliance-local.md the turnkey offer (pinned engine, neutral identity)
+  agent-evals.md   worst-case reliability: trajectory, pass^k, ratchet
+  multi-tenant.md    1 client = 1 tenant: perimeter isolation
+evals/               the real-failure suite, the pass^k runner, the baseline (ratchet)
+sandbox/             isolated execution: hardened container, wrapper, isolation test
+tenants/             the multi-tenant model: one folder per client, outside the upstream
+tests/               the forward-deploy tests (dispatch, policy, install, appliance, vscode)
 scripts/
-  install-harness.sh   la pose : installe le harnais dans le runtime, self-test des hooks
-  measure-skills.sh  le cliquet des descriptions de competences
-  appliance/         la recette de l'appliance locale cle en main
-  ci/                les gardes de CI : anti-fuite (parc) et provenance (moteur)
-CLIENT-SEAMS.md  le catalogue des coutures a remplir chez un client
+  install-harness.sh   the install: lays the harness into the runtime, hooks self-test
+  measure-skills.sh  the ratchet on skill description length
+  appliance/         the turnkey local-appliance recipe
+  ci/                the CI guardrails: leak (confidential estate) and provenance (engine)
+CLIENT-SEAMS.md  the catalogue of extension points to fill at a client
 ```
 
-## Poser le harnais
+## Install the harness
 
-Le harnais se POSE dans le runtime de l'agent (il ne s'importe pas comme une bibliotheque). La pose
-copie les competences, installe les hooks, et le prouve par un constat avant d'agir.
+The harness is INSTALLED into the agent runtime (it is not imported as a library). The install copies the
+skills, lays down the hooks, and proves it with a dry run before acting.
 
 ```
-./scripts/install-harness.sh            # constat : ce qui serait pose, sans rien ecrire
-./scripts/install-harness.sh --execute  # pose, avec sauvegarde horodatee et temoins
+./scripts/install-harness.sh            # dry run: what would be installed, writing nothing
+./scripts/install-harness.sh --execute  # install, with a timestamped backup and tests
 ```
 
-Le script attend `harness/` comme frere : garde `scripts/` et `harness/` cote a cote.
+The script expects `harness/` as a sibling: keep `scripts/` and `harness/` side by side.
 
-## Customiser chez un client
+## Customize at a client
 
-1. Cloner l'amont (ce depot) comme base pristine.
-2. Remplir les coutures de [CLIENT-SEAMS.md](CLIENT-SEAMS.md) dans un overlay en aval
-   (depots, machines, routage par workspace, domaine reglemente).
-3. Poser, verifier les temoins, lancer la garde anti-fuite.
-4. A chaque mise a jour de l'amont : rebaser l'overlay, rejouer les temoins, diffe contre la v0.
+1. Clone the upstream (this repo) as the pristine base.
+2. Fill the extension points in [CLIENT-SEAMS.md](CLIENT-SEAMS.md) through a downstream
+   overlay (repos, machines, per-workspace routing, regulated domain).
+3. Install, check the tests, run the leak guardrail.
+4. On each upstream update: rebase the overlay, replay the tests, diff against v0.
 
-## Les competences
+## The skills
 
-Trois categories :
+Three categories:
 
-- **Methode** (generiques, utilisables telles quelles) : revue de code, diagnostic, gardes de CI,
-  depot sans garde, ecrire pour un agent, modules profonds, modele de domaine, prototype, recherche
-  aux sources, presentation, cout par tache, evaluer un agent, executer en bac a sable, ajouter une
-  competence au harnais, equipe d'agents avec panel de personas sur un deck, et d'autres.
-- **Patrons** (squelettes a customiser) : fonction servie, migration, tests d'API, analyse statique
-  de contrats, invariants et fuzz, mise a niveau sure, parite entre surfaces, synchronisation de
-  machines (dans les deux sens), bascule de session, miroir d'un export fournisseur, livraison d'un
-  support de formation. Chacun porte ses coutures.
-- **Amont** (tierces) : servies par recette (`skills-upstream.tsv`), jamais vendorees, car leur licence
-  l'interdit. Le runtime du client les fournit.
+- **Method** (generic, usable as is): code review, debugging, CI guardrails, bootstrapping a repo's
+  guardrails, writing for an agent, deep modules, domain model, prototyping, source-grounded research,
+  presentation, cost-per-task, agent evaluation, sandboxed execution, adding a skill to the harness,
+  an agent team with a persona panel for a deck, and more.
+- **Patterns** (skeletons to customize): served function, migration, API tests, static analysis of
+  contracts, invariants and fuzzing, safe upgrade, parity between surfaces, machine synchronization
+  (both directions), session handoff, mirroring a vendor export, delivering a training deck. Each
+  carries its extension points.
+- **Upstream** (third party): served by recipe (`skills-upstream.tsv`), never vendored, because their license
+  forbids it. The client runtime provides them.
 
-## Licence et attributions
+## License and attributions
 
-Licence proprietaire Aiko Academy : voir [LICENSE.md](LICENSE.md) et [NOTICE.md](NOTICE.md).
-Posseder une copie ne confere aucun droit d'usage ; il se concede par accord (formation, mission,
-deploiement), le client customisant aux coutures prevues. Certaines competences sont adaptees d'un
-amont MIT (fichiers regis par MIT) : voir
-[harness/skills/UPSTREAM-MIT-mattpocock.md](harness/skills/UPSTREAM-MIT-mattpocock.md).
+Proprietary license, Aiko Academy: see [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md). Owning a copy
+grants no right of use; use is granted by agreement (training, engagement, deployment), with the client
+customizing at the planned extension points. Some skills are adapted from an MIT upstream (files governed
+by MIT): see [harness/skills/UPSTREAM-MIT-mattpocock.md](harness/skills/UPSTREAM-MIT-mattpocock.md).
 
 ---
 
-Marque Aiko Academy. Version 0.1 (fiabilite mesuree, execution isolee, multi-tenant).
+Aiko Academy brand. Version 0.1 (measured reliability, isolated execution, multi-tenancy).
