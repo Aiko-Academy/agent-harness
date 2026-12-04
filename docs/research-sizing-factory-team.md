@@ -15,7 +15,7 @@ entre crochets renvoient à la section 6.
 - Équipe d'agents : un pilote qui garde seul l'écriture, 3 à 5 unités en parallèle pour lire, chercher et relire, et un
   relecteur à contexte propre [6, 9, 11, 14] (RECOMMANDÉ). Les praticiens tiennent 2 à 3 flux de vrai travail, 5 à 7 sur des
   correctifs simples [26] (AVIS).
-- Un seul agent bat plusieurs sur les tâches séquentielles (de 39 à 70 % de perte en multi-agent [21], MESURÉ) et quand il
+- Un seul agent bat plusieurs sur les tâches séquentielles (jusqu'à 70 % de perte en multi-agent sur la planification séquentielle [21], MESURÉ) et quand il
   réussit déjà seul : au-delà d'environ 45 % de réussite, coordonner rapporte peu ou rien [21]. Coût : un agent consomme environ
   4 fois les jetons d'une conversation, un système multi-agent environ 15 fois [6] (MESURÉ chez Anthropic).
 
@@ -57,7 +57,7 @@ d'estimation et décrivent des corrélations, pas des causes. Le livre Team Topo
 | MetaGPT, 2023 (rév. 2024) [20] | 5 rôles : Product Manager, Architect, Project Manager, Engineer, QA Engineer. | Ablation : 1 agent, exécutabilité 1,0 pour 0,915 $ ; 4 rôles, 4,0 pour 1,385 $. Bat ChatDev sur son propre banc (3,75 contre 2,25). | MESURÉ (auteurs) | arxiv.org |
 | ChatDev, ACL 2024 [25] | CEO, CTO, programmeur, relecteur, testeur ; conception, code, test. | Bat MetaGPT sur son propre banc (exécutabilité 0,88 contre 0,41). Les deux bancs se contredisent. | MESURÉ (auteurs) | arxiv.org |
 | « Why Do Multi-Agent LLM Systems Fail? » (MAST), mars 2025, v3 oct. 2025 [22] | 7 systèmes (MetaGPT, ChatDev, HyperAgent, AppWorld, AG2, Magentic-One, OpenManus), plus de 1 600 traces, 14 modes d'échec en 3 familles. | Échec de 41 % à 86,7 %. Gains souvent minimes face au mono-agent. Modes fréquents : étapes répétées 15,7 %, raisonnement et action discordants 13,2 %, arrêt ignoré 12,4 %. ChatDev : +9,4 % par des rôles mieux spécifiés, +15,6 % par une vérification d'objectif. | MESURÉ | arxiv.org |
-| « Towards a Science of Scaling Agent Systems » (Google, MIT), déc. 2025 [21] | 1 à 4 agents ; mono-agent contre indépendant, centralisé, décentralisé, hybride ; 180 configurations à budget égal. | Centralisé +80,8 % sur une tâche parallélisable ; -39 % à -70 % sur une tâche séquentielle. Erreurs amplifiées 17,2 fois (indépendant) contre 4,4 fois (centralisé). Surcoût en jetons : +285 % centralisé, +515 % hybride. | MESURÉ | arxiv.org |
+| « Towards a Science of Scaling Agent Systems » (Google, MIT), déc. 2025 [21] | 1 à 4 agents ; mono-agent contre indépendant, centralisé, décentralisé, hybride ; 260 configurations sur six bancs (v3 du 8 avril 2026). | De +80,8 % sur le raisonnement financier décomposable à -70,0 % sur la planification séquentielle, par rapport à un agent seul (l'abstract ne nomme pas l'architecture). Erreurs amplifiées 17,2 fois (indépendant) contre 4,4 fois (centralisé), mesure par traces dans le corps de l'article ; leur régression ne la trouve pas significative seule (p = 0,658). Surcoût en jetons : +285 % centralisé, +515 % hybride. | MESURÉ | arxiv.org |
 | « More Agents Is All You Need », TMLR 2024 [23] | Échantillonnage et vote, jusqu'à 40 agents identiques. | Llama2-13B à 40 agents : 59 % sur GSM8K contre 54 % pour Llama2-70B seul. Gain qui croît avec la difficulté puis retombe ; coût N fois. Raisonnement, pas code. | MESURÉ | arxiv.org |
 | Wang et al., « Rethinking the Bounds of LLM Reasoning », 2024 [27] | Discussion multi-agent contre agent seul bien instruit. | Agent seul avec bon prompt « almost the same performance » ; le multi-agent ne gagne que sans exemple dans le prompt. | MESURÉ | arxiv.org |
 | Du et al., débat multi-agent, 2023 [28] | 3 agents, 2 tours par défaut. | Gain croissant avec les agents et les tours ; au-delà de 4 tours, plus rien. | MESURÉ | arxiv.org |
@@ -72,7 +72,7 @@ Plusieurs agents valent mieux qu'un seul quand (sources [6, 9, 14, 19, 21, 29]) 
 - un vérificateur quasi parfait existe (tests, oracle), comme pour le compilateur C.
 
 Un seul agent vaut mieux quand (sources [8, 9, 13, 14, 21, 22, 27]) :
-- la tâche est séquentielle ou dépend de son état (perte de 39 à 70 %) ;
+- la tâche est séquentielle ou dépend de son état (jusqu'à 70 % de perte en planification séquentielle) ;
 - plusieurs écrivains toucheraient le même fichier ou les mêmes conventions (décisions implicites en conflit) ;
 - l'agent seul réussit déjà (au-dessus d'environ 45 %) ;
 - le geste est court et ciblé, ou ses phases partagent beaucoup de contexte ;
